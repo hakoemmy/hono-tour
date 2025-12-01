@@ -1,5 +1,6 @@
+import { insertTasksSchema, selectTasksSchema, insertTasksOpenAPISchema, selectTasksOpenAPISchema } from "@/db/schema";
 import { createRoute } from "@hono/zod-openapi";
-import zod from "zod";
+import { z } from "@hono/zod-openapi";
 
 const tags = ["Tasks"];
 
@@ -12,13 +13,8 @@ export const list = createRoute(
             200: {
                 content: {
                     'application/json': {
-                        schema: zod.object({
-                            tasks: zod.array(
-                                zod.object({
-                                    name: zod.string(),
-                                    done: zod.boolean(),
-                                })
-                            ),
+                        schema: z.object({
+                            tasks: z.array(selectTasksOpenAPISchema),
                         }),
                     },
                 },
@@ -28,4 +24,35 @@ export const list = createRoute(
     }
 );
 
+export const create = createRoute(
+    {
+        tags,
+        path: "/tasks",
+        method: "post",
+        request: {
+            body: {
+                content: {
+                    'application/json': {
+                        schema: insertTasksOpenAPISchema,
+                    },
+                },
+                description: "The task to create",
+                required: true
+            }
+        },
+        responses: {
+            200: {
+                content: {
+                    'application/json': {
+                        schema: selectTasksOpenAPISchema,
+                    },
+                },
+                description: "The created task",
+            }
+        }
+    }
+);
+
 export type ListRoute = typeof list;
+export type CreateRoute = typeof create;
+

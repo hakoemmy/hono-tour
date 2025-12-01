@@ -10,13 +10,13 @@ export default function configureOpenAPI(app: AppOpenAPI) {
       version: packageJson.version,
       description: "Hono Tour with OpenAPI Documentation",
     },
-  }),
+  });
 
-    app.get('/docs', Scalar(
-      {
-        url: '/openapi',
-        theme: 'kepler',
-        layout: 'classic'
-      }
-    ))
+  app.get('/docs', Scalar(
+    {
+      url: '/openapi',
+      theme: 'kepler',
+      layout: 'classic'
+    }
+  ));
 }
